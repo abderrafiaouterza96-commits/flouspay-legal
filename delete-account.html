@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlousPay v13.4.0 — حذف الحساب والبيانات / Account Deletion</title>
+<style>
+  body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;max-width:760px;margin:0 auto;padding:24px 16px;line-height:1.7;background:#f4f6f5;color:#1b2a26;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+  .card{background:#fff;border:1px solid #e1e8e5;border-radius:16px;padding:18px;margin-bottom:14px}
+  h1,h2{color:#047857;margin-top:0;font-weight:700}
+  h1.danger{color:#b91c1c}
+  a{color:#047857;font-weight:600;text-decoration:none}
+  .ver{font-size:.82rem;opacity:.65;margin-top:-8px;margin-bottom:16px}
+  ol,ul{padding-inline-start:22px;margin:8px 0 0} li{margin-bottom:6px}
+  .en{direction:ltr;text-align:left;font-size:.93rem;opacity:.92}
+  .mail-btn{display:inline-block;margin-top:10px;padding:10px 16px;border-radius:10px;background:#b91c1c;color:#fff;font-weight:700;text-decoration:none}
+  .note{background:#fef2f2;border:1px solid #fecaca;color:#7f1d1d;border-radius:12px;padding:12px 14px;margin-top:10px;font-size:.9rem}
+  code{direction:ltr;unicode-bidi:isolate;background:rgba(4,120,87,.09);padding:1px 6px;border-radius:6px}
+  @media (prefers-color-scheme:dark){
+    body{background:#0f1715;color:#e8f0ed}
+    .card{background:#18231f;border-color:#27362f}
+    h1,h2,a{color:#34d399}
+    h1.danger{color:#f87171}
+    .mail-btn{background:#dc2626;color:#fff}
+    .note{background:#2d1616;border-color:#7f1d1d;color:#fecaca}
+    code{background:rgba(52,211,153,.14)}
+  }
+</style>
+</head>
+<body>
+<p><a href="./privacy.html">← سياسة الخصوصية / Privacy Policy</a></p>
+<h1 class="danger">طلب حذف الحساب والبيانات — Delete FlousPay Account</h1>
+<div class="ver">FlousPay v13.4.0 · Package: <code>com.flouspay.app</code></div>
+
+<div class="card">
+  <h2>1. الحذف الفوري من داخل التطبيق (موصى به)</h2>
+  <ol>
+    <li>افتح تطبيق <strong>FlousPay</strong> وسجّل الدخول بحساب Google الذي تريد حذفه (إذا لم تكن مسجّلاً).</li>
+    <li>افتح <strong>القائمة</strong> ← <strong>التقارير والنسخ الاحتياطي</strong>.</li>
+    <li>في قسم <strong>المزامنة السحابية</strong> اضغط على <strong>«حذف الحساب نهائياً»</strong>.</li>
+    <li>اختر ما إذا كنت تريد أيضاً مسح البيانات المحلية على جهازك، ثم اكتب <code>DELETE ACCOUNT</code> للتأكيد.</li>
+    <li>أعد تأكيد هويتك عبر نافذة Google، وسيقوم التطبيق فوراً بحذف: بيانات Firestore، وأي ملفات في Storage إن كانت مفعّلة، وحساب Firebase Authentication.</li>
+  </ol>
+  <div class="note"><strong>تنبيه:</strong> لا يمكن التراجع عن حذف الحساب. إذا كنت ترغب في الاحتفاظ بنسخة من مصاريفك، صدّر نسخة JSON أو CSV قبل الحذف.</div>
+</div>
+
+<div class="card">
+  <h2>2. ما البيانات التي يتم حذفها وما الذي يُحتفظ به؟</h2>
+  <ul>
+    <li><strong>يُحذف فوراً وبشكل نهائي من السحابة:</strong>
+      <ul>
+        <li>جميع مستندات <strong>Cloud Firestore</strong> المشفّرة تحت <code>users/{uid}/</code> (العمليات، الحسابات، المظاريف، الديون، المستحقات، الفواتير الثابتة، الأهداف، السحوبات، الأرشيف، الإعدادات، قائمة الأجهزة، ومفتاح التشفير المغلّف).</li>
+        <li>أي ملفات فواتير مشفّرة في <strong>Firebase Storage</strong> (مزامنة الصور عبر Storage غير مفعّلة في الإصدار الحالي، وتُحفَظ محلياً على جهازك فقط).</li>
+        <li>حساب المستخدم (UID، البريد الإلكتروني، الاسم) من <strong>Firebase Authentication</strong>.</li>
+      </ul>
+    </li>
+    <li><strong>البيانات المحلية على الجهاز:</strong> تبقى فقط إذا لم تحدّد خيار «مسح جميع البيانات المحلية»، أو تُحذف بالكامل إذا حدّدته (أو عند إلغاء تثبيت التطبيق).</li>
+    <li><strong>بيانات يُحتفظ بها:</strong> لا يتم الاحتفاظ بأي نسخ سحابية أو سجلات ترويجية بعد إتمام الحذف.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>3. طلب الحذف عبر الويب أو البريد الإلكتروني (إذا حذفت التطبيق)</h2>
+  <p>إذا لم يعد التطبيق مثبّتاً على جهازك وتريد حذف حسابك السحابي وجميع بياناتك، أرسل رسالة من <strong>نفس بريد Google المسجّل في التطبيق</strong> تتضمن العبارة <code>طلب حذف حساب FlousPay</code>، وسنقوم بمعالجة الطلب وتأكيده خلال مدة أقصاها <strong>7 أيام عمل</strong> (وقد يستغرق التنظيف الكامل من السجلات التقنية المؤقتة حتى 30 يوماً كحد أقصى وفق سياسات المزوّد السحابي).</p>
+  <p>
+    <a class="mail-btn" href="mailto:abderrafiaouterza96@gmail.com?subject=FlousPay%20Account%20Deletion%20Request&body=Please%20permanently%20delete%20my%20FlousPay%20account%20and%20all%20associated%20cloud%20data%20(Firestore%2C%20Storage%20if%20enabled%2C%20and%20Firebase%20Auth).%0A%0AAccount%20email%3A%20">إرسال طلب حذف عبر البريد / Request Deletion via Email</a>
+  </p>
+</div>
+
+<div class="card en">
+  <h2>Account &amp; Data Deletion (English Summary)</h2>
+  <p><strong>In-app instant deletion (recommended):</strong> Open <em>FlousPay → Menu → Reports &amp; Backup → Cloud Sync → Delete account permanently</em>. After Google re-authentication and typing <code>DELETE ACCOUNT</code>, the app immediately deletes all your encrypted Cloud Firestore documents, any optional Storage files if enabled, and your Firebase Auth user record. Optionally, check the box to erase all local IndexedDB data on your device as well.</p>
+  <p><strong>Uninstalled the app?</strong> Email <a href="mailto:abderrafiaouterza96@gmail.com">abderrafiaouterza96@gmail.com</a> from the Google account email you used in FlousPay with the subject <code>FlousPay Account Deletion Request</code>. Your cloud account and data will be permanently deleted within 7 business days (no marketing or secondary retention).</p>
+  <p><strong>Data deleted:</strong> All documents under <code>users/{uid}/</code> in Firestore, any optional receipt blobs in Storage (cloud Storage sync is currently inactive; receipts are stored locally on your device), and your Firebase Authentication profile (UID, email, display name).</p>
+</div>
+</body>
+</html>
